@@ -9,15 +9,15 @@ export const site: {
   whatsapp: string;
   social: { label: string; href: string }[];
 } = {
-  name: "Vidakai Studio",
-  url: "https://vidakai.com",
+  name: "Studio Name",
+  url: "https://example.com",
   description:
     "Websites and web apps for a wide range of businesses and organisations: designed, built, hosted and maintained.",
   // Shown in each section's title block as "Drawn and built by"
-  owner: "Vidakai Studio",
-  email: "ahmed.a.alhusaini@gmail.com",
+  owner: "Studio Name",
+  email: "hello@example.com",
   // International format, digits only
-  whatsapp: "905406987368",
+  whatsapp: "",
   social: [],
 };
 

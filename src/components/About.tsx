@@ -1,4 +1,5 @@
 import Sheet from "./Sheet";
+import { site } from "~/data/site";
 
 export default function About() {
   return (
@@ -6,17 +7,15 @@ export default function About() {
       <div className="grid gap-10 md:grid-cols-12">
         <div className="space-y-5 text-lg text-fg-2 md:col-span-8">
           <p>
-            Vidakai Studio designs and builds websites and web apps for a wide range of businesses and
-            organisations.
+            {site.name} designs and builds websites and web apps for businesses and organisations. (Placeholder:
+            one sentence on what the studio does.)
           </p>
           <p>
-            The work above includes live sites for clients in Turkey and Finland, a catalogue used by buyers in 53+
-            countries, and demos for clinics.
+            Placeholder: what the work above shows, with one or two real facts (countries, clients, numbers).
           </p>
           <p>
-            Based in Bursa, Turkey, the studio works with clients locally and abroad. Projects are handled in Arabic,
-            English or Turkish, and Arabic right-to-left sites are built properly from the start. Every site is
-            designed for phones first, launched on your own domain, and looked after once it’s live.
+            Placeholder: where the studio is based, which languages it works in, and how sites are looked after once
+            they’re live.
           </p>
         </div>
       </div>

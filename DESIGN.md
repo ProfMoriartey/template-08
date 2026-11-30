@@ -1,5 +1,5 @@
 ---
-name: Vidakai Studio
+name: Template 08
 description: Websites for your business, designed, built and launched.
 colors:
   ink: "oklch(0.165 0.010 255)"
@@ -89,7 +89,7 @@ components:
     height: "48px"
 ---
 
-# Design System: Vidakai Studio
+# Design System: Template 08
 
 > Source of truth for values: `src/styles/globals.css` (`@theme`). This file describes how to use them.
 
@@ -97,7 +97,7 @@ components:
 
 **Creative North Star: "The Drawing Set"**
 
-A builder hands a client a set of drawings before anything is built: numbered sheets, a title block naming who drew them, dimension lines that say how long and how big, and red marks where the builder made a decision. Vidakai Studio presents itself the same way. The site is a drawing set for a website: each section is a sheet on one continuous line, and the timeline is a dimension line from brief to launch. Per-section title blocks were removed on 2026-11-23: with the owner unnamed they only repeated the heading and the studio name.
+A builder hands a client a set of drawings before anything is built: numbered sheets, a title block naming who drew them, dimension lines that say how long and how big, and red marks where the builder made a decision. The studio presents itself the same way. The site is a drawing set for a website: each section is a sheet on one continuous line, and the timeline is a dimension line from brief to launch. Per-section title blocks were removed on 2026-11-23: with the owner unnamed they only repeated the heading and the studio name.
 
 It is a blackline print, not a blueprint: near-black drafting film with off-white linework, and one colour, the redline, reserved for the builder's own marks: the primary action, the "you are here" marks, and the one figure that matters on a sheet. The construction is the decoration. There is nothing on the page that is not either content or a line that measures, frames or labels content.
 

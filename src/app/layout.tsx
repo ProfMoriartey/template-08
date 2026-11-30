@@ -19,11 +19,11 @@ const readex = Readex_Pro({
   display: "swap",
 });
 
-const title = "Vidakai Studio · Websites for your business";
+const title = `${site.name} · Websites for your business`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: "%s · Vidakai Studio" },
+  title: { default: title, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
