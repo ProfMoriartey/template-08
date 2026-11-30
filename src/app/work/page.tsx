@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "~/data/projects";
 import WorkCard from "~/components/WorkCard";
+import { site } from "~/data/site";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Websites and web apps designed and built by Vidakai Studio.",
+  description: `Websites and web apps designed and built by ${site.name}.`,
   alternates: { canonical: "/work" },
 };
 

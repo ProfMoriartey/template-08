@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { navLinks } from "~/data/site";
+import { navLinks, site } from "~/data/site";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -18,7 +18,8 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/95 backdrop-blur-sm">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="font-display-wide text-lg tracking-tight" onClick={() => setOpen(false)}>
-          Vidakai <span className="font-medium text-fg-3">Studio</span>
+          {site.name.split(" ")[0]}{" "}
+          <span className="font-medium text-fg-3">{site.name.split(" ").slice(1).join(" ")}</span>
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">

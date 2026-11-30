@@ -25,7 +25,7 @@ export function escapeHtml(value: string): string {
 
 export function contactEmailHtml({ name, email, message }: ContactInput): string {
   const body = escapeHtml(message).replace(/\r?\n/g, "<br>");
-  return `<h3>New enquiry from vidakai studio</h3>
+  return `<h3>New enquiry from the website</h3>
 <p><strong>Name:</strong> ${escapeHtml(name)}</p>
 <p><strong>Email:</strong> ${escapeHtml(email)}</p>
 <p><strong>Message:</strong></p>

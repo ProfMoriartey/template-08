@@ -1,42 +1,20 @@
-# Vidakai Studio
+# Template 08: "Drawing Set"
 
-**The website of Vidakai Studio. Websites for your business, designed, built and launched, with one point of contact from brief to launch.**
+A dark, technical website template for a web studio or digital company. Each section is a "sheet" in a set of technical drawings: hairline frames, dimension lines and one warm accent colour. The hero is a CSS 3D exploded view of a website being built.
 
-🔗 **Live:** [vidakai.com](https://vidakai.com)
+Start with **[HANDOVER.md](HANDOVER.md)**. It lists everything that has to be filled in or changed before a site goes live.
 
-Vidakai Studio designs and builds websites and web apps for a wide range of businesses and organisations. A site can start from a ready-made template or be a custom build, with design, build, hosting and launch handled in one place. Arabic and other right-to-left languages are built in from the start.
+## What's in it
 
-## Work
-
-| Project | What it is |
-|---|---|
-| [Winbrella Fabrics](https://winbrellafabrics.com) | B2B fabric catalogue used by buyers in 53+ countries |
-| [Menupedia](https://menu-pedia.com) | QR-code menu platform for restaurants, in 5 languages |
-| [Hangflow](https://www.hangflow.org/en) | Official website of a Finnish youth organisation, built and maintained |
-| [Tüzemen Group](https://www.tuzemengroup.com/en) | Corporate website for a textile exporter |
-| [Hayat Göz Clinic](https://hayat-goz.vercel.app/en) *(demo)* | Online appointment booking for an eye clinic |
-| [Hastory](https://hastory.vercel.app) *(demo)* | AI-assisted medical charting app |
-| [QR Code Generator](https://code-cooker.vercel.app) | Editable QR codes with scan counts and link-in-bio pages |
-
-## What a site can include
-
-- Multilingual pages, including right-to-left Arabic
-- Contact and booking forms that email you each request
-- Instant Telegram notifications when a customer gets in touch
-- An admin dashboard to update your own content
-- SEO basics: metadata, sitemap and social share images
-
-## About this site
-
-- **Fast:** mobile Lighthouse scores of Performance 96+, Accessibility 100 and SEO 100, with 112 kB of first-load JavaScript. Every page is static.
-- **Accessible:** WCAG AA contrast, keyboard navigation, a skip link, and support for reduced-motion settings
-- **RTL-ready:** the layout is built so an Arabic version can be added without a redesign
-- **Contact form:** Zod validation, HTML-escaped email content, a honeypot field and rate limiting, covered by tests
-- **SEO:** generated Open Graph images, a sitemap, robots rules and per-project metadata
+- **Home:** hero with 3D exploded view and a brief-to-launch timeline · selected work · process steps · templates by business type · what's included · about · contact form
+- **Work archive** (`/work`) and a **case-study page** per project (`/work/[id]`) with a desktop/mobile screenshot gallery
+- **Contact form:** Zod validation, escaped HTML email, honeypot field and rate limiting, with tests
+- **SEO:** metadata, generated Open Graph and Twitter images, sitemap, robots
+- Accessible (WCAG AA contrast, keyboard, skip link, reduced motion) and ready for right-to-left languages
 
 ## Tech stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Zod · Nodemailer · Vercel
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Zod · Nodemailer
 
 ## Run locally
 
@@ -47,6 +25,12 @@ pnpm dev
 pnpm test              # contact-form tests
 ```
 
----
+## Where things live
 
-**Vidakai Studio** · [vidakai.com](https://vidakai.com) · [ahmed.a.alhusaini@gmail.com](mailto:ahmed.a.alhusaini@gmail.com)
+| What | File |
+|---|---|
+| Studio name, URL, email, WhatsApp, social links, nav, templates, process steps, timelines | `src/data/site.ts` |
+| Projects and case studies | `src/data/projects.ts` |
+| Colours, fonts, spacing (design tokens) | `src/styles/globals.css` (`@theme`) |
+| Design rules | `DESIGN.md` |
+| Audience, voice and brand rules | `PRODUCT.md` |

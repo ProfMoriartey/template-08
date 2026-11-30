@@ -4,7 +4,7 @@ import { projects } from "~/data/projects";
 import { steps, timelines } from "~/data/site";
 
 export default function Hero() {
-  const lead = projects.find((p) => p.id === "menupedia") ?? projects[0]!;
+  const lead = projects.find((p) => p.featured) ?? projects[0]!;
   const template = timelines[0];
 
   return (
