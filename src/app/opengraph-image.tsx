@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { site } from "~/data/site";
+import { site } from "~/content/site";
 
 export const alt = `${site.name}: websites for your business, designed, built and launched`;
 export const size = { width: 1200, height: 630 };

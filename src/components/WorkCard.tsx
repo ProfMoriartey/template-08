@@ -1,12 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { Project } from "~/data/projects";
+import type { Project } from "~/content/projects";
 
-/** Project card: screenshot, sector, title, one line, three tags. */
+/**
+ * Project card: screenshot, sector, title, one line, three tags.
+ * On hover the corner ticks run out along the frame, the screenshot lifts, and a
+ * dimension line measures the screenshot in the project's own colour.
+ */
 export default function WorkCard({ project: p, headingLevel = "h3" }: { project: Project; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
   return (
-    <Link href={`/work/${p.id}`} className="group sheet-frame block bg-ink-raised p-3 transition-colors hover:bg-ink-sheet">
+    <Link
+      href={`/work/${p.id}`}
+      className="work-card group sheet-frame block bg-ink-raised p-3 transition-colors duration-500 hover:bg-ink-sheet"
+      style={{ "--accent": p.accent } as React.CSSProperties}
+    >
       <div className="relative aspect-[16/10] overflow-hidden border border-line bg-ink">
         {p.desktopImages[0] && (
           <Image
@@ -14,12 +22,22 @@ export default function WorkCard({ project: p, headingLevel = "h3" }: { project:
             alt={`${p.title} website, home page`}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 360px"
-            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="object-cover object-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
           />
         )}
+        <span aria-hidden="true" className="work-open">
+          Open sheet <span className="rtl:-scale-x-100">→</span>
+        </span>
       </div>
-      <div className="px-2 pt-5 pb-3">
-        <p className="text-sm text-fg-3">{p.sector}</p>
+      <div aria-hidden="true" className="work-dim">
+        <span className="work-dim-line" />
+        <span className="work-dim-label">1600 × 1000</span>
+      </div>
+      <div className="px-2 pt-3 pb-3">
+        <p className="flex items-center justify-between text-sm text-fg-3">
+          <span>{p.sector}</span>
+          <span className="tabular-nums">{p.year}</span>
+        </p>
         <Heading className="mt-1 text-xl font-medium">{p.title}</Heading>
         <p className="mt-2 text-[15px] text-fg-2">{p.summary}</p>
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="Built with">

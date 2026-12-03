@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Tilt from "./Tilt";
-import { steps } from "~/data/site";
+import { steps } from "~/content/site";
 
 /**
  * Exploded drawing of a website being made, one layer per process step:
@@ -8,7 +8,7 @@ import { steps } from "~/data/site";
  * Each label is pinned to its layer's outer corner and turned back to face the viewer,
  * so it stays on its layer through the tilt and the scroll fold.
  */
-export default function ExplodedView({ image, label }: { image: string; label: string }) {
+export default function ExplodedView({ image, label, caption }: { image: string; label: string; caption: string }) {
   const [brief, design, build, launch] = steps;
 
   return (
@@ -51,6 +51,10 @@ export default function ExplodedView({ image, label }: { image: string; label: s
         A website drawn as four layers, one for each step: brief, design, build and launch, with {label} as the live
         site on top.
       </figcaption>
+      <p aria-hidden="true" data-reveal="fade" style={{ "--d": "900ms" } as React.CSSProperties} className="absolute start-0 bottom-0 text-[13px] text-fg-3 lg:-bottom-2">
+        <span className="me-2 inline-block h-px w-6 bg-line-strong align-middle" />
+        {caption}
+      </p>
     </figure>
   );
 }

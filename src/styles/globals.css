@@ -20,6 +20,7 @@
   --font-display: var(--font-archivo), var(--font-readex), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @layer base {
@@ -234,6 +235,11 @@
   initial-value: 1;
 }
 
+/* Hold the hero's own animations until the preloader lifts. */
+html.preload :is(.explode-assemble, .draw-in) {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -244,4 +250,620 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* ------------------------------------------------------------------------------------------
+   Motion. Every rule that hides something waits for `html.motion`, which the inline script in
+   <head> sets only when the visitor hasn't asked for reduced motion. Without it (no JS, or
+   reduced motion) everything is simply shown. Timings: see src/lib/motion.ts and the README.
+   ------------------------------------------------------------------------------------------ */
+
+html.lenis-on {
+  scroll-behavior: auto;
+}
+html.lenis-on.lenis-stopped,
+html.preload {
+  overflow: hidden;
+}
+
+/* Preloader: a drawing sheet's title block. */
+.preloader {
+  display: none;
+}
+html.preload .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-ink);
+}
+.preloader rect {
+  stroke-dashoffset: 1;
+}
+/* Registration crosses on two corners of the sheet. */
+.reg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(var(--color-redline), var(--color-redline)) center / 100% 1px no-repeat,
+    linear-gradient(var(--color-redline), var(--color-redline)) center / 1px 100% no-repeat;
+}
+.reg-tl {
+  inset-block-start: -9px;
+  inset-inline-start: -9px;
+}
+.reg-br {
+  inset-block-end: -9px;
+  inset-inline-end: -9px;
+}
+
+/* Page change: a sheet with the destination's name lifts off the new page. */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-ink-raised);
+  border-block-end: 1px solid var(--color-redline);
+}
+
+/* Reveals. Animations, not transitions, so they never fight an element's own hover transitions. */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.06em 0.1em;
+  margin-block: -0.06em -0.1em;
+}
+.w > span {
+  display: inline-block;
+}
+html.motion [data-reveal]:not(.is-in) .w > span {
+  transform: translateY(110%);
+}
+html.motion [data-reveal].is-in .w > span {
+  animation: word-rise 1000ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 55ms);
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+html.motion [data-reveal="fade"]:not(.is-in),
+html.motion [data-reveal="stagger"]:not(.is-in) > * {
+  opacity: 0;
+}
+html.motion [data-reveal="fade"].is-in {
+  animation: rise 900ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+html.motion [data-reveal="stagger"].is-in > * {
+  animation: rise 900ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 90ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/* Dimension lines: a redline pen stroke runs from the start tick to the end tick and fades,
+   leaving the hairline; the ticks drop in and the labels follow. */
+.dim-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-redline);
+  transform-origin: left;
+  opacity: 0;
+}
+[dir="rtl"] .dim-fill {
+  transform-origin: right;
+}
+.dim-tick {
+  position: absolute;
+  top: -0.5rem;
+  width: 1px;
+  height: 1rem;
+  background: var(--color-redline);
+}
+html.motion .dim:not(.is-in) :is(.dim-tick, .dim-label, .dim-step) {
+  opacity: 0;
+}
+html.motion .dim.is-in .dim-fill {
+  animation: pen 1600ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+html.motion .dim.is-in .dim-tick {
+  animation: tick-drop 500ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+html.motion .dim.is-in .dim-tick.end-0 {
+  animation-delay: calc(var(--d, 0ms) + 700ms);
+}
+html.motion .dim.is-in .dim-label {
+  animation: fade-in 700ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0ms) + 400ms);
+}
+html.motion .dim.is-in .dim-step {
+  animation: rise 800ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0ms) + 200ms + var(--i, 0) * 120ms);
+}
+@keyframes pen {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes tick-drop {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The continuous start-side line: inked by scroll (SheetInk), one numbered dot per sheet. */
+.sheet-ink {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -1px;
+  width: 1px;
+  background: var(--color-redline);
+  transform-origin: top;
+  transform: scaleY(var(--ink, 0));
+  pointer-events: none;
+}
+.sheet-dot {
+  position: absolute;
+  inset-inline-start: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-ink);
+  transition:
+    background-color 400ms ease,
+    border-color 400ms ease,
+    scale 600ms var(--ease-out-expo);
+}
+html:not(.motion) .sheet-dot,
+.sheet.is-reached > .sheet-dot {
+  background: var(--color-redline);
+  border-color: var(--color-redline);
+}
+.sheet.is-reached > .sheet-dot {
+  animation: dot-pop 700ms var(--ease-out-expo);
+}
+@keyframes dot-pop {
+  40% {
+    scale: 1.8;
+  }
+}
+.sheet-no {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  translate: 0 -2rem;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--color-fg-3);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 640px) {
+  .sheet-no {
+    inset-inline-start: 1rem;
+  }
+}
+
+/* Process: a dimension line over the steps, filled by scroll (StepsRail). */
+.steps-dim {
+  position: relative;
+  height: 1px;
+  margin-block-start: 0.5rem;
+  background: var(--color-line-strong);
+}
+.steps-dim-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-redline);
+  transform-origin: left;
+  transform: scaleX(var(--p, 1));
+}
+[dir="rtl"] .steps-dim-fill {
+  transform-origin: right;
+}
+.steps-dim-tick {
+  position: absolute;
+  top: -6px;
+  width: 1px;
+  height: 13px;
+  background: var(--color-line-strong);
+}
+.step {
+  position: relative;
+  transition: background-color 600ms ease;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--color-redline);
+  transform-origin: left;
+  transition: transform 800ms var(--ease-out-expo);
+}
+.step-no {
+  color: var(--color-redline);
+  transition: color 400ms ease;
+}
+html.motion .step:not([data-on])::before {
+  transform: scaleX(0);
+}
+html.motion .step:not([data-on]) .step-no {
+  color: var(--color-fg-3);
+}
+html.motion .step > p {
+  transition: opacity 600ms ease;
+}
+html.motion .step:not([data-on]) > p {
+  opacity: 0.5;
+}
+html.motion .step[data-on] {
+  background: var(--color-ink-raised);
+}
+
+/* Template cards: the layout drawing draws itself in, and redraws on hover. */
+html.motion [data-reveal="stagger"] .template-card svg g > :not(.fill-redline) {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+}
+html.motion [data-reveal="stagger"].is-in .template-card svg g > :not(.fill-redline) {
+  animation: draw-long 1600ms var(--ease-out-expo) both;
+  animation-delay: calc(250ms + var(--i, 0) * 90ms);
+}
+html.motion .template-card:hover svg g > :not(.fill-redline) {
+  animation: draw-long-again 1200ms var(--ease-out-expo) both !important;
+}
+html.motion [data-reveal="stagger"]:not(.is-in) .template-card .fill-redline {
+  opacity: 0;
+}
+html.motion [data-reveal="stagger"].is-in .template-card .fill-redline {
+  animation: fade-in 500ms ease both;
+  animation-delay: calc(900ms + var(--i, 0) * 90ms);
+}
+@keyframes draw-long {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes draw-long-again {
+  from {
+    stroke-dashoffset: 700;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* What's included: each tick draws after its row rises. */
+html.motion [data-reveal="stagger"] .tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+html.motion [data-reveal="stagger"].is-in .tick {
+  animation: draw-long 700ms var(--ease-out-expo) both;
+  animation-delay: calc(350ms + var(--i, 0) * 90ms);
+}
+
+/* Corner ticks on framed cards run out along the frame on hover. */
+.sheet-frame::before,
+.sheet-frame::after {
+  transition:
+    width 600ms var(--ease-out-expo),
+    height 600ms var(--ease-out-expo),
+    border-color 400ms ease;
+}
+:is(.work-card, .template-card):hover::before,
+:is(.work-card, .template-card):hover::after {
+  width: 40px;
+  height: 40px;
+  border-color: var(--accent, var(--color-redline));
+}
+
+/* Work cards: "Open sheet" tab and a dimension line measuring the screenshot. */
+.work-open {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-end: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 13px;
+  background: var(--color-ink);
+  border: 1px solid var(--accent, var(--color-redline));
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 400ms ease,
+    translate 600ms var(--ease-out-expo);
+}
+.work-card:hover .work-open,
+.work-card:focus-visible .work-open {
+  opacity: 1;
+  translate: none;
+}
+.work-dim {
+  position: relative;
+  height: 1.5rem;
+  margin-block-start: 0.25rem;
+}
+.work-dim-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--accent, var(--color-redline));
+  transform: scaleX(0);
+  transition: transform 800ms var(--ease-out-expo);
+}
+.work-dim-line::before,
+.work-dim-line::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: inherit;
+}
+.work-dim-line::before {
+  inset-inline-start: 0;
+}
+.work-dim-line::after {
+  inset-inline-end: 0;
+}
+.work-dim-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding-inline: 0.5rem;
+  font-size: 12px;
+  color: var(--color-fg-2);
+  background: var(--color-ink-sheet);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 400ms ease 200ms;
+}
+.work-card:hover .work-dim-line {
+  transform: scaleX(1);
+}
+.work-card:hover .work-dim-label {
+  opacity: 1;
+}
+
+/* Marquee of business types. Wraps when it isn't moving (reduced motion). */
+.marquee:not(.is-moving) > div {
+  width: auto;
+}
+.marquee:not(.is-moving) ul {
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.5rem;
+}
+
+/* Links underline with a drawn hairline; the current page keeps it. */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  padding-block-end: 2px;
+  transition:
+    background-size 500ms var(--ease-out-expo),
+    color 150ms ease;
+}
+[dir="rtl"] .link-draw {
+  background-position: 100% 100%;
+}
+.link-draw:hover,
+.link-draw[aria-current="page"] {
+  background-size: 100% 1px;
+}
+.btn-arrow {
+  display: inline-block;
+  transition: translate 500ms var(--ease-out-expo);
+}
+:is(.btn, .group):hover .btn-arrow {
+  translate: 4px 0;
+}
+[dir="rtl"] :is(.btn, .group):hover .btn-arrow {
+  translate: -4px 0;
+}
+
+/* Logo mark: a registration target that turns once on hover. */
+.logo-mark {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-redline);
+  border-radius: 999px;
+  transition: rotate 700ms var(--ease-out-expo);
+}
+.logo-mark::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background:
+    linear-gradient(var(--color-redline), var(--color-redline)) center / 100% 1px no-repeat,
+    linear-gradient(var(--color-redline), var(--color-redline)) center / 1px 100% no-repeat;
+}
+a:hover > .logo-mark {
+  rotate: 90deg;
+}
+
+/* Phone menu: opens downwards, items rise one after another. */
+.burger path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 400ms var(--ease-out-expo);
+}
+.burger[data-open] path:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+.burger[data-open] path:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+.mobile-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 500ms var(--ease-out-expo);
+}
+.mobile-menu > ul {
+  min-height: 0;
+  overflow: hidden;
+  padding-block: 0;
+  transition: padding 500ms var(--ease-out-expo);
+}
+.mobile-menu[data-open] {
+  grid-template-rows: 1fr;
+  border-block-start-width: 1px;
+}
+.mobile-menu[data-open] > ul {
+  padding-block: 1rem;
+}
+.mobile-menu li {
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition:
+    opacity 300ms ease,
+    translate 500ms var(--ease-out-expo);
+}
+.mobile-menu[data-open] li {
+  opacity: 1;
+  translate: none;
+  transition-delay: calc(100ms + var(--i, 0) * 60ms);
+}
+
+/* Footer wordmark: outlined lettering that fills with ink from the start side (FillWordmark). */
+.fill-wordmark {
+  margin-block: 4rem 2.5rem;
+  font-size: clamp(3rem, 12.4vw, 10.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line-strong);
+  background-image: linear-gradient(90deg, var(--color-fg) var(--fill, 0%), transparent var(--fill, 0%));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[dir="rtl"] .fill-wordmark {
+  background-image: linear-gradient(-90deg, var(--color-fg) var(--fill, 0%), transparent var(--fill, 0%));
+}
+
+/* Drafting cursor (Cursor.tsx). Mouse only; text fields keep the native caret. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none;
+}
+html.has-cursor :is(input, textarea, select) {
+  cursor: text;
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  --c: var(--color-fg);
+}
+.cursor.is-on {
+  opacity: 1;
+}
+.cursor.is-text {
+  opacity: 0;
+}
+.cursor-x,
+.cursor-y {
+  position: absolute;
+  background: var(--c);
+  transition:
+    scale 400ms var(--ease-out-expo),
+    background-color 300ms ease;
+}
+.cursor-x {
+  left: -11px;
+  top: 0;
+  width: 23px;
+  height: 1px;
+}
+.cursor-y {
+  left: 0;
+  top: -11px;
+  width: 1px;
+  height: 23px;
+}
+.cursor-box {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 37px;
+  height: 37px;
+  --b: var(--color-redline);
+  background:
+    linear-gradient(var(--b), var(--b)) top left / 9px 1px no-repeat,
+    linear-gradient(var(--b), var(--b)) top left / 1px 9px no-repeat,
+    linear-gradient(var(--b), var(--b)) top right / 9px 1px no-repeat,
+    linear-gradient(var(--b), var(--b)) top right / 1px 9px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom left / 9px 1px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom left / 1px 9px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom right / 9px 1px no-repeat,
+    linear-gradient(var(--b), var(--b)) bottom right / 1px 9px no-repeat;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 300ms ease,
+    scale 500ms var(--ease-out-expo);
+}
+.cursor-xy {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-fg-3);
+  font-variant-numeric: tabular-nums;
+  transition: opacity 300ms ease;
+}
+.cursor.is-link .cursor-box {
+  opacity: 1;
+  scale: 1;
+}
+.cursor.is-link :is(.cursor-x, .cursor-y) {
+  scale: 0.35;
+  --c: var(--color-redline);
+}
+.cursor.is-link .cursor-xy {
+  opacity: 0;
+}
+.cursor.is-down .cursor-box {
+  scale: 0.8;
 }
