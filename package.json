@@ -14,10 +14,12 @@
     "preview": "next build && next start",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\"",
+    "placeholders": "node scripts/placeholders.mjs"
   },
   "dependencies": {
     "@t3-oss/env-nextjs": "^0.12.0",
+    "lenis": "^1.3.30",
     "lucide-react": "^1.11.0",
     "next": "^15.2.3",
     "react": "^19.0.0",

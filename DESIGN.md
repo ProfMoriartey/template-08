@@ -1,5 +1,5 @@
 ---
-name: Template 08
+name: Template 08 (VidaKai Web)
 description: Websites for your business, designed, built and launched.
 colors:
   ink: "oklch(0.165 0.010 255)"
@@ -110,7 +110,7 @@ Density is calm. Sheets have wide margins and a lot of empty film, so a business
 - Dimension lines carry real facts (timelines, steps), never decoration.
 - Real project screenshots are the only rich images; they sit inside sheet frames with callouts.
 - The hero carries one 3D moment: a CSS 3D exploded axonometric of a website being made, one layer per process step (Brief, Design, Build, Launch). No WebGL.
-- Motion: the exploded view spreads apart once on load, tilts with the pointer and folds on scroll; wireframe lines draw in once. No continuous turning. Desktop only; nothing moves under reduced motion.
+- Motion is drafting: things are drawn, measured and inked, never bounced or glowed. A title-block preloader, a redline that inks down the continuous line as you read, headings that rise word by word, dimension lines drawn by a pen stroke, figures that count up, a crosshair cursor with coordinates, and a sheet that lifts off between pages. Everything is shown at once under reduced motion. See **Motion** below.
 
 ## Colors
 
@@ -154,9 +154,12 @@ Square sheets (0 radius) with hairline frames; controls get a small 4px radius s
 - **Sheet** (`src/components/Sheet.tsx`): section wrapper with heading and optional intro, starting with a redline dot on the continuous line.
 - **Exploded view** (`ExplodedView.tsx`, `Tilt.tsx`, `.explode*` in globals.css): four layers at translateZ 0/70/140/210px, one per step in `steps`: Brief (notes, logo, photos, checklist), Design (column grid and outlined wireframe), Build (the same layout part filled, last card still dashed), Launch (browser bar and live screenshot). Each layer carries its label on a zero-size `.explode-pin` at its bottom-end corner; the pin applies the inverse of the stage rotation (`--rx`, `--rz`) so the label faces the viewer and stays attached through tilt and fold. Layers spread from 0.1 to 1 once on load (`.explode-assemble`); `--spread` animates to 0.15 on scroll-out via `animation-timeline: view()`; phones use `--spread: 0.5` and no animation. Pointer tilt on hover devices only.
 - **sheet-frame** utility: hairline frame with two corner registration ticks. Used for cards, the gallery and the form.
-- **Template card**: a sheet-frame with a line drawing from one of four layout families (menu, booking, catalogue, showcase), business type as title, "Preview coming soon" and a T-number anchor link.
-- **Work card**: project screenshot in a sheet frame, project name, one honest line, three fixed tags.
-- **Dimension line**: horizontal rule with end ticks and a label; used for the process timeline.
+- **Sheet number** (`.sheet-no`): "02 / 07" above each sheet's dot. The footer is sheet 07, with the set's title block.
+- **Template card**: a sheet-frame with a line drawing from one of four layout families (menu, booking, catalogue, showcase), business type as title, status and a T-number anchor link. The drawing draws itself in, and again on hover.
+- **Work card**: project screenshot in a sheet frame, sector and year, project name, one line, three tags. On hover: corner ticks run out in the project's accent, an "Open sheet" tab, and a dimension line measuring the screenshot.
+- **Dimension line** (`.dim`): hairline with end ticks and a label; the hero timeline and the About facts. A redline pen stroke draws it and fades.
+- **Marquee**: business types under the hero, separated by redline `+` marks.
+- **Footer**: closing headline and button, the studio name as outlined lettering that inks in, and a title block (project, drawn by, location, revision, sheet).
 - **Buttons** (`btn btn-primary`, `btn btn-secondary` utilities): primary redline fill with ink text; secondary is an outlined hairline button. One primary per viewport, 48px tall.
 - **Inputs**: ink fill, hairline border, redline focus ring 2px, visible labels above fields.
 
@@ -164,9 +167,18 @@ Square sheets (0 radius) with hairline frames; controls get a small 4px radius s
 
 - Do let real screenshots carry the colour on the page.
 - Do write every label, timeline and claim as a fact the owner confirmed.
-- Don't add glows, gradients, particles, WebGL, preloaders, marquees or count-ups. The exploded view is the only 3D.
+- Don't add glows, gradients, particles or WebGL. The exploded view is the only 3D.
+- Do keep motion drafting-like: lines that draw, figures that count, sheets that lift. No bounce, no spin, no continuous turning.
 - Don't put eyebrow labels above headings.
 - Don't end headlines, labels or buttons with a period.
 - Don't use the redline for more than one or two marks per screen.
 - Don't use monospace for body or labels.
 - Don't claim a team, offices, or any number that hasn't been confirmed.
+
+## Motion
+
+Values live in `src/lib/motion.ts` (curves and durations) and in the Motion block at the end of `src/styles/globals.css`. The house curve is `--ease-out-expo` (`cubic-bezier(0.16, 1, 0.3, 1)`); panels use `--ease-wipe` (`cubic-bezier(0.76, 0, 0.24, 1)`).
+
+- Nothing is hidden unless `<html>` has the `motion` class, which the inline script in `<head>` sets only when reduced motion is off. No JavaScript or reduced motion means everything is simply there.
+- Reveals are CSS animations, not transitions, so they never override an element's own hover transitions.
+- One redline mark per moment: the pen line, the active step, the counted figure. It never fills a surface.

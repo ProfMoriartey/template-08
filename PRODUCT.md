@@ -20,12 +20,12 @@ Design, build, hosting and launch are handled in one place, with one point of co
 
 ## Brand commitments
 
-- Name: set in `src/data/site.ts` (placeholder: "Studio Name").
+- Name: set in `src/content/site.ts` (demo: the fictional "VidaKai Web", a studio in Lisbon).
 - Voice: neutral studio voice. No "I", "we" or "our team". Don't mention or stress that one person runs the studio, and don't name the owner on the site. Never claim a team, offices, an agency of many, or a client count.
 - Direct and plain: say what is built, for whom, and how long it takes. No hype.
 - Dark only, no light theme.
 - English only for now; layout stays RTL-safe so Arabic can be added later.
-- No invented results, testimonials, metrics or prices. Case study copy comes from the owner.
+- No invented results, testimonials, metrics or prices. The demo projects are fictional clients; case study copy comes from the owner before launch.
 
 ## Accessibility
 

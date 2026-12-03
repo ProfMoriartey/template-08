@@ -4,7 +4,13 @@ import { type Metadata, type Viewport } from "next";
 import { Archivo, Readex_Pro } from "next/font/google";
 import Navbar from "~/components/Navbar";
 import Footer from "~/components/Footer";
-import { site } from "~/data/site";
+import Preloader, { motionScript } from "~/components/motion/Preloader";
+import SmoothScroll from "~/components/motion/SmoothScroll";
+import Reveal from "~/components/motion/Reveal";
+import SheetInk from "~/components/motion/SheetInk";
+import Cursor from "~/components/motion/Cursor";
+import BackToTop from "~/components/motion/BackToTop";
+import { site } from "~/content/site";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -46,8 +52,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" className={`${archivo.variable} ${readex.variable}`}>
+    <html lang="en" dir="ltr" className={`${archivo.variable} ${readex.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+      </head>
       <body>
+        <Preloader />
         <a
           href="#main"
           className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[60]"
@@ -57,6 +67,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <BackToTop />
+        <Cursor />
+        <SmoothScroll />
+        <Reveal />
+        <SheetInk />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { projects } from "~/data/projects";
-import { site } from "~/data/site";
+import { projects } from "~/content/projects";
+import { site } from "~/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

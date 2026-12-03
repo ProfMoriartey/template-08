@@ -1,6 +1,7 @@
-import { templates, type TemplateLayout } from "~/data/site";
+import { sections, templates, type TemplateLayout } from "~/content/site";
 
-// Line drawings of each layout family. Placeholder until real template previews exist.
+// Line drawings of each layout family. They draw themselves in when the card appears
+// and redraw on hover (see .template-card in globals.css).
 const drawings: Record<TemplateLayout, React.ReactNode> = {
   menu: (
     <>
@@ -46,16 +47,15 @@ const drawings: Record<TemplateLayout, React.ReactNode> = {
 export default function TemplateGrid() {
   return (
     <section id="templates" aria-labelledby="templates-title" className="scroll-mt-24">
-      <h3 id="templates-title" className="font-display-wide text-[clamp(1.5rem,2.5vw,2rem)] leading-tight">
-        Templates for your kind of business
+      <h3 id="templates-title" data-reveal="fade" className="font-display-wide text-[clamp(1.5rem,2.5vw,2rem)] leading-tight">
+        {sections.process.templatesTitle}
       </h3>
-      <p className="mt-3 mb-8 max-w-[62ch] text-fg-2">
-        Each template is a ready-made starting point for one type of business. It’s filled with your content,
-        adjusted to your brand and launched. Previews are on the way.
+      <p data-reveal="fade" className="mt-3 mb-8 max-w-[62ch] text-fg-2">
+        {sections.process.templatesIntro}
       </p>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+      <ul data-reveal="stagger" className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
         {templates.map((t, i) => (
-          <li key={t.id} id={`template-${t.id}`} className="sheet-frame scroll-mt-24 bg-ink-raised p-3 sm:p-4">
+          <li key={t.id} id={`template-${t.id}`} className="template-card sheet-frame scroll-mt-24 bg-ink-raised p-3 transition-colors duration-500 hover:bg-ink-sheet sm:p-4">
             <svg viewBox="0 0 200 160" className="w-full text-fg-3" aria-hidden="true">
               <g fill="none" stroke="currentColor" strokeWidth="1">
                 <rect x="0.5" y="0.5" width="199" height="159" className="text-line-strong" stroke="currentColor" />
@@ -65,7 +65,7 @@ export default function TemplateGrid() {
             <h4 className="mt-4 font-medium">{t.title}</h4>
             <p className="mt-1 text-sm text-fg-2">{t.summary}</p>
             <p className="mt-3 flex items-center justify-between text-[13px] text-fg-3">
-              <span>Preview coming soon</span>
+              <span>{sections.process.templateStatus}</span>
               <a href={`#template-${t.id}`} className="tabular-nums hover:text-fg">
                 T-{String(i + 1).padStart(2, "0")}
                 <span className="sr-only">, link to the {t.title} template</span>
